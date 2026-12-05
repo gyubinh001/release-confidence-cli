@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "name": "Billing service",
+    "version": "3.0.0-rc1",
+    "planned_release": "2026-12-08",
+    "owner": ""
+  },
+  "scope": {
+    "frozen": false,
+    "exceptions": 4
+  },
+  "quality": {
+    "test_pass_rate": 0.88,
+    "critical_tests_passing": false,
+    "known_defects": 14
+  },
+  "security": {
+    "review_done": false,
+    "dependency_scan_clean": false,
+    "secrets_scan_clean": true
+  },
+  "operations": {
+    "rollback_documented": false,
+    "rollback_tested": false,
+    "monitoring_dashboards": false,
+    "alerts_configured": false,
+    "runbook_link": ""
+  },
+  "comms": {
+    "release_notes_ready": false,
+    "support_briefed": false,
+    "stakeholders_notified": false
+  },
+  "people": {
+    "release_captain_assigned": false,
+    "oncall_confirmed": false,
+    "change_approver": ""
+  },
+  "data": {
+    "migrations": 12,
+    "migration_dry_run": false,
+    "backup_verified": false
+  },
+  "blockers": [
+    {
+      "key": "BIL-88",
+      "summary": "Duplicate invoice numbers under concurrent writes",
+      "status": "open",
+      "owner": "",
+      "eta": ""
+    },
+    {
+      "key": "BIL-91",
+      "summary": "Tax rounding regression on multi-line invoices",
+      "status": "in progress",
+      "owner": "s.okafor",
+      "eta": "2026-12-06"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-7",
+      "summary": "Price change reaches invoices before the customer email is ready",
+      "likelihood": 5,
+      "impact": 5,
+      "owner": "",
+      "mitigation": "",
+      "status": "open"
+    },
+    {
+      "id": "R-8",
+      "summary": "Currency memoization returns stale FX rates",
+      "likelihood": 3,
+      "impact": 3,
+      "owner": "n.brandt",
+      "mitigation": "",
+      "status": "open"
+    }
+  ],
+  "features": [
+    {
+      "name": "Usage-based billing",
+      "flag": "billing.usage_v3",
+      "flag_default_off": false,
+      "documented": false
+    }
+  ]
+}

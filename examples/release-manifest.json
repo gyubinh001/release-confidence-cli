@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "name": "Payments API",
+    "version": "2.14.0",
+    "planned_release": "2026-12-17",
+    "owner": "Dana Whitfield",
+    "team": "Payments"
+  },
+  "scope": {
+    "frozen": true,
+    "freeze_date": "2026-12-10",
+    "exceptions": 1
+  },
+  "quality": {
+    "test_pass_rate": 0.97,
+    "critical_tests_passing": true,
+    "known_defects": 2
+  },
+  "security": {
+    "review_done": true,
+    "dependency_scan_clean": true,
+    "secrets_scan_clean": true
+  },
+  "operations": {
+    "rollback_documented": true,
+    "rollback_tested": true,
+    "monitoring_dashboards": true,
+    "alerts_configured": true,
+    "runbook_link": "https://wiki.example.com/payments/api-runbook"
+  },
+  "comms": {
+    "release_notes_ready": true,
+    "support_briefed": true,
+    "stakeholders_notified": true
+  },
+  "people": {
+    "release_captain_assigned": true,
+    "oncall_confirmed": true,
+    "change_approver": "Priya Raman (Director of Engineering)"
+  },
+  "data": {
+    "migrations": 1,
+    "migration_dry_run": true,
+    "backup_verified": true
+  },
+  "blockers": [
+    {
+      "key": "PAY-412",
+      "summary": "Retry storm when the processor returns 429",
+      "status": "closed",
+      "owner": "min.ji",
+      "eta": "2026-12-12"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-1",
+      "summary": "Processor latency spike during the holiday window",
+      "likelihood": 3,
+      "impact": 4,
+      "owner": "lee.hana",
+      "mitigation": "Fallback route behind flag payments.fallback_route; alerts at p95 > 900ms",
+      "status": "mitigated"
+    },
+    {
+      "id": "R-2",
+      "summary": "Refund webhook ordering change confuses the finance export",
+      "likelihood": 2,
+      "impact": 3,
+      "owner": "o.martins",
+      "mitigation": "Finance export diffed against last week's run in staging",
+      "status": "mitigated"
+    }
+  ],
+  "features": [
+    {
+      "name": "Partial refunds",
+      "flag": "payments.partial_refunds",
+      "flag_default_off": true,
+      "documented": true
+    }
+  ]
+}

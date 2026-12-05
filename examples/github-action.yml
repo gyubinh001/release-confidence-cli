@@ -1,0 +1,58 @@
+name: release-readiness
+
+# Runs the scorecard on every change to the release manifest and keeps the
+# last scorecard as a build artifact. A blocking finding fails the job, so a
+# NO-GO release cannot be tagged from CI by accident.
+#
+# Drop this file at .github/workflows/release-readiness.yml and put your
+# manifest at release/release.json.
+
+on:
+  pull_request:
+    paths:
+      - "release/*.json"
+  push:
+    branches: [main]
+    paths:
+      - "release/*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the tool's own tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build the scorecard
+        id: scorecard
+        run: |
+          python release_confidence.py release/release.json \
+            --out scorecard.md \
+            --format markdown
+        # --fail-on block (the default) fails the job on a blocking finding.
+        # Use --fail-on warn to fail on warnings too, or --fail-on none for a
+        # report-only run.
+
+      - name: Comment the verdict on the pull request
+        if: always() && github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          path: scorecard.md
+
+      - name: Upload the scorecard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-scorecard
+          path: scorecard.md
+          retention-days: 90
