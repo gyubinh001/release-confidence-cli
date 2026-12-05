@@ -1,0 +1,12 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Scorecards written by the CLI
+scorecard.md
+scorecard.html
+
+# Virtual environments
+.venv/
+venv/
